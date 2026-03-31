@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MGE — Service</title>
+    <meta name="description" content="MGE — Expertise électrique à Paris. Rénovation, domotique, éclairage architectural.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ═══════════════ NAVBAR ═══════════════ -->
+    <header class="navbar" id="navbar">
+        <div class="nav-inner">
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <a href="index.html" class="nav-logo">
+                <img src="images/logo-mge.png" alt="MGE — Monge Gauthier Énergie">
+            </a>
+            <div class="nav-right">
+                <div class="lang-switch">
+                    <button class="lang-btn active" data-lang="fr" onclick="switchLang('fr')">FR</button>
+                    <span class="lang-sep">/</span>
+                    <button class="lang-btn" data-lang="en" onclick="switchLang('en')">EN</button>
+                </div>
+                <span class="nav-phone">07 81 90 07 84</span>
+                <a href="careers.html" class="btn-careers-nav" data-i18n="nav.careers">Nous rejoindre</a>
+                <a href="index.html#contact" class="btn-nav" data-i18n="nav.cta">Consultation</a>
+            </div>
+        </div>
+        <nav class="nav-overlay" id="navOverlay">
+            <ul>
+                <li><a href="index.html#services"  onclick="closeMenu()" data-i18n="nav.solutions">Solutions</a></li>
+                <li><a href="index.html#expertise" onclick="closeMenu()" data-i18n="nav.expertises">Expertises</a></li>
+                <li><a href="index.html#archives"  onclick="closeMenu()" data-i18n="nav.realisations">Réalisations</a></li>
+                <li><a href="index.html#contact"   onclick="closeMenu()" data-i18n="nav.cta">Consultation</a></li>
+            </ul>
+            <div class="overlay-footer">
+                <div class="overlay-address">
+                    <span>2 rue Lakanal, 75015 Paris</span>
+                    <span>07 81 90 07 84</span>
+                </div>
+                <div class="overlay-social">
+                    <a href="https://www.instagram.com/mge_energie" target="_blank" aria-label="Instagram MGE" onclick="closeMenu()">
+                        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        <span>Instagram</span>
+                    </a>
+                    <a href="https://www.linkedin.com/company/monge-gauthier-energie/?viewAsMember=true" target="_blank" aria-label="LinkedIn MGE" onclick="closeMenu()">
+                        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                        <span>LinkedIn</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ═══════════════ HERO ═══════════════ -->
+    <section class="sp-hero">
+        <div class="container">
+            <a href="index.html#services" class="sp-back" id="spBack">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                <span data-i18n="back">Retour aux solutions</span>
+            </a>
+            <div class="sp-hero-inner">
+                <span class="sp-tag" id="spTag"></span>
+                <h1 class="sp-title" id="spTitle"></h1>
+            </div>
+            <div class="sp-hero-line"></div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ PHOTO ═══════════════ -->
+    <section class="sp-photo reveal reveal-up">
+        <div class="container">
+            <div class="sp-photo-grid" id="spPhotos"></div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ CONTENU ═══════════════ -->
+    <section class="sp-content">
+        <div class="container">
+            <div class="sp-body">
+                <div class="sp-left reveal reveal-up">
+                    <p class="sp-desc" id="spDesc"></p>
+                    <a href="index.html#contact" class="btn-main sp-devis-btn" id="spCta" data-i18n="cta.btn">Demander un devis</a>
+                </div>
+                <div class="sp-right reveal reveal-up" style="transition-delay:.15s">
+                    <h3 class="sp-points-title" data-i18n="points.title">Ce que comprend ce service</h3>
+                    <ul class="sp-points" id="spPoints"></ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ AUTRES SOLUTIONS ═══════════════ -->
+    <section class="sp-related">
+        <div class="container">
+            <span class="section-label" data-i18n="related.label">Autres solutions</span>
+            <div class="sp-related-grid" id="spRelated"></div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ CTA FINAL ═══════════════ -->
+    <section class="sp-cta-band">
+        <div class="container">
+            <div class="sp-cta-inner reveal reveal-up">
+                <div class="sp-cta-text">
+                    <p class="sp-cta-label" data-i18n="cta.label">Prêt à démarrer votre projet ?</p>
+                    <h2 class="sp-cta-title" data-i18n-html="cta.title">Parlons de <em>votre projet.</em></h2>
+                </div>
+                <div class="sp-cta-actions">
+                    <a href="index.html#contact" class="btn-main sp-devis-btn" data-i18n="cta.btn">Demander un devis</a>
+                    <a href="tel:0781900784" class="btn-ghost">07 81 90 07 84</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ FOOTER ═══════════════ -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <img src="images/logo-mge.png" alt="MGE" class="footer-logo">
+            <p data-i18n="footer.copy">© 2026 MGE · Monge Gauthier Énergie · Paris</p>
+            <div class="footer-links">
+                <a href="index.html#expertise" data-i18n="footer.link1">Expertise</a>
+                <a href="index.html#services"  data-i18n="footer.link2">Solutions</a>
+                <a href="index.html#contact"   data-i18n="footer.link3">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    // ── Hamburger ──────────────────────────────────────────────────
+    const hamburger = document.getElementById('hamburger');
+    const overlay   = document.getElementById('navOverlay');
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('open');
+        overlay.classList.toggle('open');
+        document.body.style.overflow = overlay.classList.contains('open') ? 'hidden' : '';
+    });
+    function closeMenu() {
+        hamburger.classList.remove('open');
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+    window.addEventListener('scroll', () => {
+        document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+    // ── Traductions UI ─────────────────────────────────────────────
+    const ui = {
+        fr: {
+            'nav.solutions':   'Solutions',
+            'nav.expertises':  'Expertises',
+            'nav.realisations':'Réalisations',
+            'nav.cta':         'Consultation',
+            'nav.careers':     'Nous rejoindre',
+            'back':            'Retour aux solutions',
+            'points.title':    'Ce que comprend ce service',
+            'cta.btn':         'Demander un devis',
+            'cta.label':       'Prêt à démarrer votre projet ?',
+            'cta.title':       'Parlons de <em>votre projet.</em>',
+            'related.label':   'Autres solutions',
+            'footer.copy':     '© 2026 MGE · Monge Gauthier Énergie · Paris',
+            'footer.link1':    'Expertise',
+            'footer.link2':    'Solutions',
+            'footer.link3':    'Contact',
+        },
+        en: {
+            'nav.solutions':   'Solutions',
+            'nav.expertises':  'Expertise',
+            'nav.realisations':'Projects',
+            'nav.cta':         'Contact',
+            'nav.careers':     'Join us',
+            'back':            'Back to solutions',
+            'points.title':    'What this service includes',
+            'cta.btn':         'Request a quote',
+            'cta.label':       'Ready to get started?',
+            'cta.title':       "Let's talk about <em>your project.</em>",
+            'related.label':   'Other solutions',
+            'footer.copy':     '© 2026 MGE · Monge Gauthier Énergie · Paris',
+            'footer.link1':    'Expertise',
+            'footer.link2':    'Solutions',
+            'footer.link3':    'Contact',
+        }
+    };
+
+    // ── Données services ───────────────────────────────────────────
+    // Photos par service (intérieurs parisiens, haussmannien, moulures, parquet)
+    const servicePhotos = {
+        renovation: [
+            'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700&auto=format&fit=crop&q=75',
+            'https://images.unsplash.com/photo-1600566753376-12c8ab7a5a06?w=700&auto=format&fit=crop&q=75'
+        ],
+        eclairage: [
+            'https://images.unsplash.com/photo-1540518614846-7eded433c457?w=700&auto=format&fit=crop&q=75',
+            'https://images.unsplash.com/photo-1600210492493-0946911123ea?w=700&auto=format&fit=crop&q=75'
+        ],
+        domotique: [
+            'https://images.unsplash.com/photo-1558002038-1055907df827?w=700&auto=format&fit=crop&q=75',
+            'https://images.unsplash.com/photo-1585128903994-9788298932a4?w=700&auto=format&fit=crop&q=75'
+        ],
+        normes: [
+            'https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=700&auto=format&fit=crop&q=75',
+            'https://images.unsplash.com/photo-1600573472592-401b489a3cdc?w=700&auto=format&fit=crop&q=75'
+        ],
+        tableau: [
+            'https://images.unsplash.com/photo-1600573472592-401b489a3cdc?w=700&auto=format&fit=crop&q=75',
+            'https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=700&auto=format&fit=crop&q=75'
+        ],
+        depannage: [
+            'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=700&auto=format&fit=crop&q=75',
+            'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700&auto=format&fit=crop&q=75'
+        ],
+        tertiaire: [
+            'https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&auto=format&fit=crop&q=75',
+            'https://images.unsplash.com/photo-1604328698692-f76ea9498e76?w=700&auto=format&fit=crop&q=75'
+        ],
+        commerce: [
+            'https://images.unsplash.com/photo-1604176354204-9268737828e4?w=700&auto=format&fit=crop&q=75',
+            'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=700&auto=format&fit=crop&q=75'
+        ],
+        infrastructure: [
+            'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&auto=format&fit=crop&q=75',
+            'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=700&auto=format&fit=crop&q=75'
+        ],
+        audit: [
+            'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&auto=format&fit=crop&q=75',
+            'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=700&auto=format&fit=crop&q=75'
+        ],
+        maintenance: [
+            'https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=700&auto=format&fit=crop&q=75',
+            'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&auto=format&fit=crop&q=75'
+        ],
+        consuel: [
+            'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=700&auto=format&fit=crop&q=75',
+            'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=700&auto=format&fit=crop&q=75'
+        ]
+    };
+
+    const servicesFr = {
+        renovation:     { tag:'Particulier', title:'Rénovation',               desc:"Refonte électrique complète pour appartements haussmanniens et lofts contemporains. Chaque intervention est invisible et respecte l'architecture existante.", points:['Mise en conformité NF C 15-100','Câblage encastré sans démolition','Tableaux électriques sur-mesure','Coordination avec architectes et décorateurs','Garantie décennale incluse'] },
+        eclairage:      { tag:'Particulier', title:'Éclairage',                desc:"Conception et installation d'éclairages sur-mesure : lumière d'accentuation, éclairage indirect, LEDs architecturales. Chaque scène de vie sublimée par la lumière.", points:['Étude lumineuse personnalisée','LED basse consommation haut de gamme','Variateurs et scènes lumineuses','Éclairage extérieur et paysager','Intégration domotique possible'] },
+        domotique:      { tag:'Particulier', title:'Domotique',                desc:"Intégration de systèmes intelligents KNX, Control4 et Home Assistant pour un pilotage total de votre habitat depuis votre smartphone.", points:['Systèmes KNX & Control4 certifiés','Gestion lumière, volets, chauffage','Interface mobile intuitive','Scènes automatisées (départ, soirée, nuit)','Compatibilité Alexa & Google Home'] },
+        normes:         { tag:'Particulier', title:'Mise aux Normes',           desc:"Diagnostic complet et mise en conformité de vos installations électriques selon la norme NF C 15-100. Obligatoire lors d'une vente immobilière.", points:['Diagnostic CONSUEL complet','Remplacement des installations vétustes','Mise à terre et protection différentielle','Rapport de conformité officiel','Accompagnement démarches administratives'] },
+        tableau:        { tag:'Particulier', title:'Tableau Électrique',        desc:"Remplacement ou optimisation de votre tableau électrique. Installation de disjoncteurs, protections différentielles et gestion des circuits.", points:['Tableau encastré ou en saillie','Disjoncteurs magnéto-thermiques','Protection différentielle 30mA','Ajout de circuits dédiés (cuisine, bureau)','Étiquetage et documentation complète'] },
+        depannage:      { tag:'Particulier', title:'Dépannage 7j/7',            desc:"Intervention rapide pour toute panne électrique, à Paris.", points:['Intervention sous 2h en urgence','Diagnostic précis et transparent','Réparation prise, interrupteur, circuit','Remplacement fusibles et disjoncteurs','Devis gratuit avant intervention'] },
+        tertiaire:      { tag:'Entreprise',  title:'Locaux Tertiaires',         desc:"Installation et maintenance électrique pour bureaux, cabinets médicaux, studios et espaces de coworking. Respect des contraintes d'exploitation.", points:['Câblage courants forts & faibles','Éclairage professionnel LED','Prises de travail et réseaux','Conformité ERP et accessibilité','Interventions hors heures ouvrées'] },
+        commerce:       { tag:'Entreprise',  title:'Commerce & Retail',         desc:"Solutions électriques adaptées aux commerces, boutiques et restaurants. Mise en valeur des espaces et fiabilité maximale de l'installation.", points:['Éclairage vitrine et ambiance','Alimentation caisses et TPE','Signalétique lumineuse','Respect normes ERP','Maintenance préventive'] },
+        infrastructure: { tag:'Entreprise',  title:'Infrastructure',            desc:"Conception et réalisation d'infrastructures électriques pour bâtiments, copropriétés et résidences haut de gamme.", points:['TGBT et tableaux divisionnaires','Chemins de câbles','Alimentation parkings et communs','Éclairage de sécurité BAES','Groupe électrogène et onduleurs'] },
+        audit:          { tag:'Entreprise',  title:'Audit Énergétique',         desc:"Analyse complète de vos consommations électriques et recommandations pour réduire votre empreinte énergétique et vos coûts.", points:['Mesure des consommations en temps réel','Identification des postes énergivores','Plan d\'optimisation chiffré','Bilan carbone de l\'installation','Accompagnement CEE et aides fiscales'] },
+        maintenance:    { tag:'Entreprise',  title:'Maintenance',               desc:"Contrats de maintenance préventive et corrective pour garantir la continuité de votre activité et la conformité de vos installations.", points:['Visites périodiques planifiées','Vérifications réglementaires','Hotline dédiée 7j/7','Rapport d\'intervention systématique','Pièces de rechange en stock'] },
+        consuel:        { tag:'Entreprise',  title:'Conformité CONSUEL',        desc:"Accompagnement complet pour l'obtention de l'attestation CONSUEL, indispensable pour la mise en service de votre compteur électrique.", points:['Audit pré-CONSUEL','Levée des réserves','Constitution du dossier','Suivi du passage CONSUEL','Attestation de conformité garantie'] }
+    };
+    const servicesEn = {
+        renovation:     { tag:'Residential', title:'Renovation',               desc:"Complete electrical overhaul for Haussmann apartments and contemporary lofts. Every intervention is invisible and respects the existing architecture.", points:['NF C 15-100 compliance','Concealed wiring without demolition','Custom electrical panels','Coordination with architects and designers','Ten-year warranty included'] },
+        eclairage:      { tag:'Residential', title:'Lighting',                 desc:"Design and installation of custom lighting: accent, indirect, and architectural LEDs. Every living scene elevated by light.", points:['Personalized lighting study','Premium low-energy LEDs','Dimmers and lighting scenes','Outdoor and landscape lighting','Home automation integration available'] },
+        domotique:      { tag:'Residential', title:'Home Automation',          desc:"Integration of intelligent KNX, Control4 and Home Assistant systems for total control of your home from your smartphone.", points:['Certified KNX & Control4 systems','Lighting, shutters, heating management','Intuitive mobile interface','Automated scenes (departure, evening, night)','Alexa & Google Home compatible'] },
+        normes:         { tag:'Residential', title:'Electrical Compliance',     desc:"Complete diagnosis and compliance of your electrical installations to the NF C 15-100 standard. Required for property sales.", points:['Full CONSUEL diagnosis','Replacement of outdated installations','Earthing and differential protection','Official compliance report','Administrative support'] },
+        tableau:        { tag:'Residential', title:'Electrical Panel',          desc:"Replacement or upgrade of your electrical panel. Installation of circuit breakers, differential protections and circuit management.", points:['Flush-mounted or surface panels','Magneto-thermal circuit breakers','30mA differential protection','Dedicated circuits (kitchen, office)','Complete labeling and documentation'] },
+        depannage:      { tag:'Residential', title:'Emergency Repair 7/7',      desc:"Rapid response for any electrical fault, across Paris.", points:['Response within 2 hours for emergencies','Accurate and transparent diagnosis','Socket, switch, circuit repair','Fuse and breaker replacement','Free quote before intervention'] },
+        tertiaire:      { tag:'Commercial',  title:'Office Buildings',          desc:"Electrical installation and maintenance for offices, medical practices, studios and coworking spaces. Respecting operational constraints.", points:['Power and data cabling','Professional LED lighting','Workstations and network outlets','ERP and accessibility compliance','Out-of-hours interventions'] },
+        commerce:       { tag:'Commercial',  title:'Retail & Shops',            desc:"Electrical solutions tailored for retail stores, boutiques and restaurants. Showcasing spaces with maximum installation reliability.", points:['Display and ambient lighting','Cash register and payment terminal power','Illuminated signage','ERP compliance','Preventive maintenance'] },
+        infrastructure: { tag:'Commercial',  title:'Infrastructure',            desc:"Design and delivery of electrical infrastructure for buildings, co-ownerships and high-end residences.", points:['Main switchboards and sub-panels','Cable trays','Parking and common area power','Emergency lighting (BAES)','Generators and UPS systems'] },
+        audit:          { tag:'Commercial',  title:'Energy Audit',              desc:"Complete analysis of your electricity consumption and recommendations to reduce your energy footprint and costs.", points:['Real-time consumption measurement','Identification of energy-intensive equipment','Quantified optimization plan','Carbon footprint assessment','CEE and tax incentive support'] },
+        maintenance:    { tag:'Commercial',  title:'Maintenance',               desc:"Preventive and corrective maintenance contracts to ensure business continuity and installation compliance.", points:['Scheduled periodic visits','Regulatory checks','Dedicated hotline 7/7','Systematic intervention reports','Spare parts in stock'] },
+        consuel:        { tag:'Commercial',  title:'CONSUEL Compliance',        desc:"Full support for obtaining the CONSUEL certificate, essential for activating your electricity meter.", points:['Pre-CONSUEL audit','Reservation clearance','File preparation','CONSUEL inspection follow-up','Guaranteed compliance certificate'] }
+    };
+
+    // ── État langue ────────────────────────────────────────────────
+    let currentLang = localStorage.getItem('mge-lang') || 'fr';
+    const id = new URLSearchParams(window.location.search).get('id') || 'renovation';
+
+    function applyLang(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        localStorage.setItem('mge-lang', lang);
+
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+        const t = ui[lang];
+        document.querySelectorAll('[data-i18n]').forEach(el => { if (t[el.dataset.i18n]) el.textContent = t[el.dataset.i18n]; });
+        document.querySelectorAll('[data-i18n-html]').forEach(el => { if (t[el.dataset.i18nHtml]) el.innerHTML = t[el.dataset.i18nHtml]; });
+
+        // Recharger le service dans la bonne langue
+        loadService(lang);
+    }
+
+    function switchLang(lang) { if (lang !== currentLang) applyLang(lang); }
+
+    function loadService(lang) {
+        const services = lang === 'en' ? servicesEn : servicesFr;
+        const s = services[id];
+        if (!s) { window.location.href = 'index.html'; return; }
+
+        document.title = `MGE — ${s.title}`;
+        document.getElementById('spTag').textContent   = s.tag;
+        document.getElementById('spTitle').textContent = s.title;
+        document.getElementById('spDesc').textContent  = s.desc;
+
+        // Photos illustratives
+        const photosGrid = document.getElementById('spPhotos');
+        const photos = servicePhotos[id] || [];
+        photosGrid.innerHTML = '';
+        photos.forEach((url, i) => {
+            const div = document.createElement('div');
+            div.className = 'sp-photo-item reveal reveal-up';
+            div.style.transitionDelay = (i * 0.12) + 's';
+            div.innerHTML = `<img src="${url}" alt="${s.title}">`;
+            photosGrid.appendChild(div);
+            revealObserver.observe(div);
+        });
+
+        const ul = document.getElementById('spPoints');
+        ul.innerHTML = '';
+        s.points.forEach(p => {
+            const li = document.createElement('li');
+            li.textContent = p;
+            ul.appendChild(li);
+        });
+
+        // Services liés
+        const related = Object.entries(services)
+            .filter(([k]) => k !== id && services[k].tag === s.tag)
+            .slice(0, 3);
+        const grid = document.getElementById('spRelated');
+        grid.innerHTML = '';
+        related.forEach(([rid, rs]) => {
+            const a = document.createElement('a');
+            a.href = `service.html?id=${rid}`;
+            a.className = 'sp-related-item reveal reveal-up';
+            a.innerHTML = `<span class="sp-related-tag">${rs.tag}</span><h3>${rs.title}</h3><span class="sp-related-arrow">→</span>`;
+            grid.appendChild(a);
+            revealObserver.observe(a);
+        });
+
+        // Mémoriser pour pré-remplir le formulaire index.html
+        document.querySelectorAll('.sp-devis-btn').forEach(btn => {
+            btn.onclick = () => sessionStorage.setItem('mge-projet', s.title);
+        });
+    }
+
+    // ── Scroll reveal ──────────────────────────────────────────────
+    const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); revealObserver.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ── Init ───────────────────────────────────────────────────────
+    applyLang(currentLang);
+    </script>
+</body>
+</html>
